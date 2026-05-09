@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FocusFlame – Track Your Attention</title>
+</head>
+<body>
+    <h1>🔥 <span style="color:orangered">Focus</span><b>Flame</b></h1>
+    <h3>Burn your attention wisely (100 points/day)</h3>
+
+    <form action="/log" method="post">
+        <input type="text" name="name" placeholder="Activity (e.g. reading)" required />
+        <input type="number" name="pointsUsed" placeholder="Points Used" min="1" required />
+        <button type="submit">Log Activity</button>
+    </form>
+
+    <h3>Today's Activities:</h3>
+    <ul>
+        <li th:each="activity : ${activities}" 
+            th:text="${activity.name + ' - ' + activity.pointsUsed + ' points'}"></li>
+    </ul>
+
+    <p><strong>Total Used:</strong> <span th:text="${totalUsed}"></span> / 100</p>
+    <p><strong>Remaining:</strong> <span th:text="${remaining}"></span></p>
+	<progress value="[[${totalUsed}]]" max="100" style="width: 300px; height: 20px;"></progress>
+</body>
+</html>
